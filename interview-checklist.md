@@ -37,13 +37,18 @@ For each question, write two or three sentences in your own words, with one real
 
 1.Module 1: My application consists of a chat page where user sends request to server, then server sends the question to the model which processes the request using the gemini api key, and then the response is displayed to the user. A handler bridges the gap between ai model and server, and handles error, missing text, calculates total duration of response-request including retries as well. The reason these many parts are used is for smooth coordination between all ui, server, and ai model layers of the server.
 
-2. 
+2. Module 2: we have extracted embeddings from the handbook, we verify if the question embedding is matching similarly. 
 3.
 
-4. We apply three retries, but if it fails we send the apology message to the user. 
+4. Module 1: We apply three retries, but if it fails we send the apology message to the user.
 
-5. currently, only mock data goes into model, the model keys are stored in .env
-6.
-7. one question "what is finnacledesk" gave 26 output tokens,and 3.2 response time.
+5. Module 1: currently, only mock data goes into model, the model keys are stored in .env
+module 2: The handbook data goes into the model, which is stored in the form of embeddings.
 
-8. In the existing q
+6. module 2: we use vectors for storing our chunks, dictionaries for retrieving information.
+  
+7. Module 1: one question "what is finnacledesk" gave 26 output tokens,and 3.2 response time.
+   Module 2: It is based on the size of individual chunks and the number of it.
+
+8. Module 1: a chat agent which answers finance related questions.
+   Module 2: a rag agent which fetches data from handbook and feeds it into the model
