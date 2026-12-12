@@ -35,11 +35,15 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1. 
-2.
+1.Module 1: My application consists of a chat page where user sends request to server, then server sends the question to the model which processes the request using the gemini api key, and then the response is displayed to the user. A handler bridges the gap between ai model and server, and handles error, missing text, calculates total duration of response-request including retries as well. The reason these many parts are used is for smooth coordination between all ui, server, and ai model layers of the server.
+
+2. 
 3.
-4.
-5.
+
+4. We apply three retries, but if it fails we send the apology message to the user. 
+
+5. currently, only mock data goes into model, the model keys are stored in .env
 6.
-7.
-8.
+7. one question "what is finnacledesk" gave 26 output tokens,and 3.2 response time.
+
+8. In the existing q
