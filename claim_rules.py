@@ -29,4 +29,87 @@ def decide_claim(claim: dict, rules: dict, earlier_claims: list[dict], today: da
       limit known for the grade): anything not clearly fine goes to a person, never to approval.
     Each check is {"rule_id": ..., "name": ..., "checked": "<what was compared>", "passed": True/False}.
     """
-    raise NotImplementedError("Module 4: fill in decide_claim()")
+    checks = []
+    
+    def _rupees(amount: float) -> str:
+        """Format amount as rupees."""
+        if float(amount).is_integer():
+            return f"₹{amount:,.0f}"
+        return f"₹{amount:,.2f}"
+    
+    def normalize_vendor(vendor: str) -> str:
+        """Normalize vendor name: lowercase with collapsed spaces."""
+        return " ".join(vendor.lower().split())
+    
+    # Parse expense date
+    expense_date_obj = date.fromisoformat(claim["expense_date"])
+    
+    # FIN-001: Check meal limit by grade
+    grade = claim["grade"]
+    limit = rules["meal_limit"].get(grade)
+    amount = claim["amount"]
+    
+    if limit is None:
+        checks.append({
+            "rule_id": "FIN-001",
+            "name": "Meal limit by grade",
+            "checked": f"grade {grade or '(empty)'}: no limit found",
+            "passed": False
+        })
+        return {"decision": "manager_review", "decided_by": "", "checks": checks}
+    
+    if amount > limit:
+        checks.append({
+            "rule_id": "FIN-001",
+            "name": "Meal limit by grade",
+            "checked": f"{_rupees(amount)} against limit {_rupees(limit)} for grade {grade}",
+            "passed": False
+        })
+        return {"decision": "manager_review", "decided_by": "", "checks": checks}
+    
+    checks.append({
+        "rule_id": "FIN-001",
+        "name": "Meal limit by grade",
+        "checked": f"{_rupees(amount)} against limit {_rupees(limit)} for grade {grade}",
+        "passed": True
+    })
+    
+    # FIN-003: Check deadline
+    max_age_days = rules["max_age_days"]
+    age_days = (today - expense_date_obj).days
+    deadline_passed = age_days <= max_age_days
+    
+    checks.append({
+        "rule_id": "FIN-003",
+        "name": "Expense within deadline",
+        "checked": f"{age_days} days old, deadline is {max_age_days} days",
+        "passed": deadline_passed
+    })
+    
+    # FIN-008: Check for duplicate
+    earlier_set = {(normalize_vendor(c["vendor"]), c["expense_date"]) for c in earlier_claims}
+    current_vendor_norm = normalize_vendor(claim["vendor"])
+    current_pair = (current_vendor_norm, claim["expense_date"])
+    
+    if current_pair in earlier_set:
+        checks.append({
+            "rule_id": "FIN-008",
+            "name": "Not a duplicate",
+            "checked": f"vendor \"{claim['vendor']}\" on {claim['expense_date']}: found in earlier claims",
+            "passed": False
+        })
+        return {"decision": "refused", "decided_by": "FIN-008", "checks": checks}
+    
+    checks.append({
+        "rule_id": "FIN-008",
+        "name": "Not a duplicate",
+        "checked": f"vendor \"{claim['vendor']}\" on {claim['expense_date']}: not in earlier claims",
+        "passed": True
+    })
+    
+    # Check if deadline passed after checking for duplicate
+    if not deadline_passed:
+        return {"decision": "refused", "decided_by": "FIN-003", "checks": checks}
+    
+    # All three checks passed
+    return {"decision": "approved", "decided_by": "AUTO-001", "checks": checks}
