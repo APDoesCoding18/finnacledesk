@@ -97,3 +97,8 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 4: deciding a claim in code"."
 **Done:** Implemented decide_claim() in claim_rules.py with three rules: FIN-001 meal limit by grade (manager review if over or no limit), FIN-003 deadline (30 days passes, 31 fails), FIN-008 duplicates (set-based lookup with normalized vendor names). All tests pass: module tests 11/11, full suite 43/43, RC-14 approved as AUTO-001, check.py 8/8.
 **Decision:** Code and test run complete, ready for Finish stage.
+
+## Finish, 2026-12-13T10:43:57Z
+**Student said:** (commit request)
+**Done:** Updated guide-state.md and audit.md. Staged 7 files (claim_rules.py and 6 guide docs). Key check found no keys. Committed "Module 4: deciding a claim in code" (commit 9e28549).
+**Decision:** Module 4 complete.
