@@ -157,3 +157,10 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Done:** Implemented all three functions, ran all tests successfully. All 6 unit tests pass, index builds with 12 rules, meal question cites FIN-001, FIN-099 shows no citation, all system checks pass.
 
 **Decision:** Preparing for commit.
+
+## Finish, 2026-12-12T11:19:29Z
+**Student said:** (commit request with message "Module 2: answers from the handbook")
+
+**Done:** Updated guide-state.md and audit.md. Staged all files, checked for keys (none found), and committed 9 files.
+
+**Decision:** Module 2 complete. Commit 45e6218 created. Working tree clean.
