@@ -36,19 +36,25 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 1.Module 1: My application consists of a chat page where user sends request to server, then server sends the question to the model which processes the request using the gemini api key, and then the response is displayed to the user. A handler bridges the gap between ai model and server, and handles error, missing text, calculates total duration of response-request including retries as well. The reason these many parts are used is for smooth coordination between all ui, server, and ai model layers of the server.
+Module 3a: The architecture is designed to keep the AI tools secure and prevent one employee from accessing another employee's data. The MCP server runs separately to avoid affecting the main app if something goes wrong, while the runtime handles tool calls safely using separate threads, and the employee's ID is passed through the secure _meta channel instead of being controlled by the AI model. The empty Pydantic model also prevents the AI from passing another employee's ID, and reading the CSV directly keeps the code simple, ensuring that only the correct employee's expense claims are shown.
 
-2. Module 2: we have extracted embeddings from the handbook, we verify if the question embedding is matching similarly. 
-3.
+
+2. Module 2: we have extracted embeddings from the handbook, we verify if the question embedding is matching similarly.
+
+3. Module 3a: The agent cannot choose whose expense claims to access because the system controls the employee ID, not the AI model. This is ensured through multiple security layers: Pydantic prevents the model from passing an employee ID, the MCP metadata securely carries the asker's ID, and the tool filters the CSV to return only that employee's claims. If the employee ID is missing, the tool rejects the request, making sure that the AI cannot access another employee's data even if someone tries to trick it through a prompt.
 
 4. Module 1: We apply three retries, but if it fails we send the apology message to the user.
 
 5. Module 1: currently, only mock data goes into model, the model keys are stored in .env
-module 2: The handbook data goes into the model, which is stored in the form of embeddings.
+Module 3a: The model receives only the JSON output containing the asker's own expense claims, such as claim IDs, amounts, vendors, dates, and status, so it can answer questions about them. It never gets access to the original CSV, the employee ID, or any other employee's claims.
 
 6. module 2: we use vectors for storing our chunks, dictionaries for retrieving information.
+   Module 3a: Module 3a only creates the tool for retrieving expense claims, but the AI agent that calls the tool is added in Module 3b. The tool runs almost instantly and has no API cost because it only reads a local CSV file, but users cannot ask questions through chat until the agent is built.
   
 7. Module 1: one question "what is finnacledesk" gave 26 output tokens,and 3.2 response time.
    Module 2: It is based on the size of individual chunks and the number of it.
 
 8. Module 1: a chat agent which answers finance related questions.
    Module 2: a rag agent which fetches data from handbook and feeds it into the model
+   Module 3a: I built the get_my_expense_claims MCP tool, which retrieves only the employee's own expense claims using their ID from metadata. I followed the G.U.I.D.E. classroom workflow, covering requirements, execution planning, code generation, testing, and final checks, with all 7 pytest tests passing and data isolation successfully verified.
+   
