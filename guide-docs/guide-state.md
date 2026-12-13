@@ -1,7 +1,7 @@
 # G.U.I.D.E. State: Module 4
 
-**Current stage:** Finish
-**Stages completed:** Start, Requirements, Execution Plan, Code Generation Plan, Code and Test Run
+**Current stage:** Complete
+**Stages completed:** Start, Requirements, Execution Plan, Code Generation Plan, Code and Test Run, Finish
 
 ## Progress
 - [x] Requirements
@@ -9,7 +9,7 @@
 - [x] Execution plan
 - [x] Code generation plan
 - [x] Code and test run
-- [ ] Finish
+- [x] Finish
 - [ ] User stories (not required for this module)
 - [ ] Execution plan
 - [ ] Code generation plan
