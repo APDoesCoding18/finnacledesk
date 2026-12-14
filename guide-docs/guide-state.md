@@ -1,7 +1,7 @@
 # G.U.I.D.E. State: Module 6
 
-**Current stage:** Finish (ready to commit)
+**Current stage:** Complete
 
-**Stages done:** Start, Requirements (questions answered, document approved), Execution plan approved, Code generation plan approved, Code and test run complete (all tests passed)
+**Stages done:** Start, Requirements (questions answered, document approved), Execution plan approved, Code generation plan approved, Code and test run complete (all tests passed), Finish (committed)
 
-**What comes next:** Finish - write Finish entry in audit.md, update guide-state.md, check for keys, commit
+**Module 6 complete:** Two eval cases added to scenarios.yaml, all 14 evals pass in replay mode with 0% hallucination rate, committed to git
